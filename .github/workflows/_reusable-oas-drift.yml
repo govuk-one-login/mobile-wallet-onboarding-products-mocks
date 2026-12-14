@@ -76,7 +76,7 @@ jobs:
           fi
 
       - name: Check OAS for drift
-        uses: oasdiff/oasdiff-action/diff@533dbf3adf9462a3f4fe58bd61231c977d837342 # v0.2.3
+        uses: oasdiff/oasdiff-action/diff@4f50425ca28af94d3ece0bd23d5a59bc321eacd8 # v0.2.4
         with:
           base: ${{ steps.specs.outputs.base }}
           revision: ${{ steps.specs.outputs.revision }}
