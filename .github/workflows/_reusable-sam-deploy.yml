@@ -94,7 +94,7 @@ jobs:
           cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ secrets[format('{0}_{1}_GH_ACTIONS_ROLE_ARN', inputs.environment, inputs.secret-prefix)] }}
           aws-region: eu-west-2
@@ -102,7 +102,7 @@ jobs:
       - name: Login to Amazon ECR
         if: ${{ inputs.container }}
         id: login-ecr
-        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2.2.1
 
       - name: Install Cosign
         if: ${{ inputs.container && inputs.sign-container }}
